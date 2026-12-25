@@ -1,6 +1,6 @@
 {
   "name": "obs-shindan-chan",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "productName": "OBS診断ちゃん",
   "main": "dist-electron/main/index.js",
   "description": "OBS Studio の配信設定を診断し、YouTube Live と Twitch 向けの推奨設定との差分を確認する Windows 向けツールです。",
@@ -73,29 +73,46 @@
     }
   },
   "dependencies": {
-    "electron-updater": "^6.8.3",
-    "ini": "^6.0.0",
-    "wait-on": "^8.0.5"
+    "electron-updater": "^6.8.11",
+    "ini": "^7.0.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.58.2",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/ini": "^4.1.1",
-    "@types/react": "^18.3.28",
-    "@types/react-dom": "^18.3.7",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@types/wait-on": "^5.3.4",
-    "@vitejs/plugin-react": "^4.7.0",
-    "autoprefixer": "^10.4.27",
-    "electron": "^41.0.2",
-    "electron-builder": "^26.8.1",
-    "postcss": "^8.5.8",
-    "postcss-import": "^16.1.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwindcss": "^3.4.19",
-    "typescript": "^5.9.3",
-    "vite": "^5.4.21",
-    "vite-plugin-electron": "^0.29.1",
-    "vite-plugin-electron-renderer": "^0.14.6",
-    "vitest": "^2.1.9"
+    "@vitejs/plugin-react": "^6.3.1",
+    "autoprefixer": "^10.7.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.5.35",
+    "postcss-import": "^17.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-electron": "^1.2.0",
+    "vite-plugin-electron-renderer": "^1.0.0",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "minimatch": "^11.0.8",
+      "semver": "^7.8.6",
+      "tar": "^8.0.2"
+    },
+    "electron-updater": {
+      "semver": "^7.8.6"
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.8"
+    },
+    "@electron/rebuild": {
+      "node-gyp": "^13.2.0"
+    }
   }
 }

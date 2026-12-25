@@ -5,7 +5,6 @@ import path from 'node:path'
 import os from 'node:os'
 import { update } from './update'
 import fs from 'fs';
-import waitOn from 'wait-on';
 
 const require = createRequire(import.meta.url)
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -24,7 +23,7 @@ process.env.APP_ROOT = path.join(__dirname, '../..')
 
 export const MAIN_DIST = path.join(process.env.APP_ROOT, 'dist-electron')
 export const RENDERER_DIST = path.join(process.env.APP_ROOT, 'dist')
-export const VITE_DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL
+export const VITE_DEV_SERVER_URL = import.meta.env.DEV ? process.env.VITE_DEV_SERVER_URL : undefined
 
 process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL
   ? path.join(process.env.APP_ROOT, 'public')
@@ -62,6 +61,7 @@ async function createWindow() {
   if (VITE_DEV_SERVER_URL) {
     try {
       // dev server の起動を待つ
+      const { default: waitOn } = await import('wait-on');
       await waitOn({ resources: [VITE_DEV_SERVER_URL], timeout: 10000 }); // 最大10秒待機
       await win.loadURL(VITE_DEV_SERVER_URL);
       win.webContents.openDevTools();
