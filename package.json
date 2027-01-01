@@ -32,7 +32,7 @@
   "build": {
     "appId": "com.allegromoltov.obsdiagnose",
     "productName": "OBS診断ちゃん",
-    "copyright": "Copyright (c) 2026 AllegroMoltoV",
+    "extends": "./electron-builder.ts",
     "directories": {
       "output": "dist-release",
       "buildResources": "build"
