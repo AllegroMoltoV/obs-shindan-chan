@@ -13,6 +13,9 @@ import warnImg from './assets/warn.png';
 import ngImg from './assets/ng.png';
 import './App.css';
 import packageJson from '../package.json';
+import { copyrightYears } from './copyright';
+
+const appYears = copyrightYears(2025);
 
 type IniData = Record<string, any> | null;
 
@@ -597,7 +600,7 @@ export default function App() {
           診断基準: <a href={activeRules.docsUrl} target="_blank" rel="noopener noreferrer">{activeRules.docsLabel}</a>
         </p>
         <p>Version {appVersion}</p>
-        <p>Copyright (c) 2025-2026 AllegroMoltoV. All rights reserved.</p>
+        <p>Copyright (c) {appYears} AllegroMoltoV. All rights reserved.</p>
       </footer>
     </main>
   );
